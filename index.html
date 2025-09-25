@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form with Bootstrap</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"/>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.all.min.js"></script>
+    <style>
+      .form-container {
+        max-width: 900px;
+        margin: auto;
+        margin-top: 30px;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+      }
+      
+    </style>
+  </head>
+  <body class="bg-light">
+    <div class="container">
+      <div class="text-center mb-3">
+  <img src="Sabri_logo.png" alt="Company Logo" style="max-width:150px;">
+</div>
+<h4 class="text-center mb-4 font ">Credit Analysis</h4>
+        
+        <form id="submit-to-google-sheet">
+          <!-- Borrower & Co-Borrower Details -->
+           <div class="form-group">
+  <label for="borrower_photo">Borrower Photo:</label>
+  <input type="file" class="form-control-file" id="borrower_photo" accept="image/*" onchange="previewImage(event, 'borrower_preview')" />
+  <img id="borrower_preview" src="" alt="Borrower Photo" style="max-width:150px; margin-top:10px; display:none; border:1px solid #ddd; padding:5px;" />
+</div>
+
+<div class="form-group">
+  <label for="co_borrower_photo">Co-Borrower Photo:</label>
+  <input type="file" class="form-control-file" id="co_borrower_photo" accept="image/*" onchange="previewImage(event, 'co_borrower_preview')" />
+  <img id="co_borrower_preview" src="" alt="Co-Borrower Photo" style="max-width:150px; margin-top:10px; display:none; border:1px solid #ddd; padding:5px;" />
+</div>
+
+<div class="form-group">
+            <label for="borrower_name">Application ID:</label>
+            <input class="form-control" type="text" name="application_id" id="borrower_name" required/>
+          </div>
+          <div class="form-group">
+            <label for="borrower_name">Borrower Name:</label>
+            <input class="form-control" type="text" name="borrower_name" id="borrower_name" required/>
+          </div>
+          <div class="form-group">
+            <label for="co_borrower_name">Co-Borrower Name:</label>
+            <input class="form-control" type="text" name="co_borrower_name" id="co_borrower_name" required/>
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input class="form-control" type="email" name="email" id="email" required/>
+          </div>
+          <div class="form-group">
+            <label for="borrower_contact">Borrower Contact Number:</label>
+            <input class="form-control" type="text" name="borrower_contact_number" id="borrower_contact" required/>
+          </div>
+          <div class="form-group">
+            <label for="co_borrower_contact">Co-Borrower Contact Number:</label>
+            <input class="form-control" type="text" name="co_borrower_contact_number" id="co_borrower_contact" required/>
+          </div>
+
+          <div class="form-group">
+            <label for="borrower_gender">Borrower Gender:</label>
+            <select class="form-control" name="borrower_gender" id="borrower_gender" required>
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="co_borrower_gender">Co-Borrower Gender:</label>
+            <select class="form-control" name="co_borrower_gender" id="co_borrower_gender" required>
+              <option value="" disabled selected hidden>Choose...</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+
+          <!-- Aadhaar / PAN / Voter -->
+          <div class="form-group">
+            <label for="borrower_aadhar">Borrower Aadhaar No:</label>
+            <input class="form-control" type="text" name="borrower_aadhar" id="borrower_aadhar" required/>
+          </div>
+          <div class="form-group">
+            <label for="co_borrower_aadhar">Co-Borrower Aadhaar No:</label>
+            <input class="form-control" type="text" name="co_borrower_aadhar" id="co_borrower_aadhar" required/>
+          </div>
+          <div class="form-group">
+            <label for="borrower_pan">Borrower PAN No:</label>
+            <input class="form-control" type="text" name="borrower_pan" id="borrower_pan" required/>
+          </div>
+          <div class="form-group">
+            <label for="co_borrower_pan">Co-Borrower PAN No:</label>
+            <input class="form-control" type="text" name="co_borrower_pan" id="co_borrower_pan" required/>
+          </div>
+          <div class="form-group">
+            <label for="borrower_voter">Borrower Voter No:</label>
+            <input class="form-control" type="text" name="borrower_voter" id="borrower_voter" required/>
+          </div>
+          <div class="form-group">
+            <label for="co_borrower_voter">Co-Borrower Voter No:</label>
+            <input class="form-control" type="text" name="co_borrower_voter" id="co_borrower_voter" required/>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Comment:</label>
+            <textarea class="form-control" name="message" id="message" required></textarea>
+          </div>
+
+          <!-- FOIR + Income/Expense Sections -->
+          <div class="container mt-4">
+            <div class="text-center bg-primary text-white p-3 rounded mb-4">
+              <h3>Expense Review with FOIR</h3>
+            </div>
+
+            <!-- Incomes -->
+            <h5 class="text-primary">Income</h5>
+            <div class="form-group"><label>Income in Business</label><input type="number" class="form-control" id="biz_income"></div>
+            <div class="form-group"><label>Livestock Income</label><input type="number" class="form-control" id="livestock_income"></div>
+            <div class="form-group"><label>Agriculture</label><input type="number" class="form-control" id="agriculture"></div>
+            <div class="form-group"><label>Rent</label><input type="number" class="form-control" id="hh_rent"></div>
+            <div class="form-group"><label>Pension</label><input type="number" class="form-control" id="pension"></div>
+            <div class="form-group"><label>Salary</label><input type="number" class="form-control" id="salary"></div>
+            <div class="form-group"><label>Daily Wage Income</label><input type="number" class="form-control" id="daily_wage"></div>
+            <div class="form-group"><label>Agri Income</label><input type="number" class="form-control" id="agri_income"></div>
+            <div class="form-group"><label>Other Income</label><input type="number" class="form-control" id="hh_other"></div>
+
+            <!-- Business Expenditure -->
+            <h5 class="text-danger mt-4">Business Expenditure</h5>
+            <div class="form-group"><label>Purchase</label><input type="number" class="form-control" id="purchase"></div>
+            <div class="form-group"><label>Rent</label><input type="number" class="form-control" id="rent"></div>
+            <div class="form-group"><label>Labour</label><input type="number" class="form-control" id="labour"></div>
+            <div class="form-group"><label>Transport</label><input type="number" class="form-control" id="transport"></div>
+            <div class="form-group"><label>Telephone</label><input type="number" class="form-control" id="telephone"></div>
+            <div class="form-group"><label>Electricity/Water</label><input type="number" class="form-control" id="electricity"></div>
+            <div class="form-group"><label>Other</label><input type="number" class="form-control" id="biz_other"></div>
+            <div class="form-group"><label>Wages/Salaries</label><input type="number" class="form-control" id="wages"></div>
+            <div class="form-group"><label>Other Operational Exp.</label><input type="number" class="form-control" id="operational"></div>
+            <div class="form-group"><label>Other Loan Instal</label><input type="number" class="form-control" id="loan_instal"></div>
+
+            <!-- Household Expenditure -->
+            <h5 class="text-danger mt-4">Household Expenditure</h5>
+            <div class="form-group"><label>House Rent</label><input type="number" class="form-control" id="hh_exp_rent"></div>
+            <div class="form-group"><label>Medical</label><input type="number" class="form-control" id="medical"></div>
+            <div class="form-group"><label>Utilities</label><input type="number" class="form-control" id="utilities"></div>
+            <div class="form-group"><label>Telephone</label><input type="number" class="form-control" id="hh_telephone"></div>
+            <div class="form-group"><label>Liability</label><input type="number" class="form-control" id="liability"></div>
+            <div class="form-group"><label>Raw Material</label><input type="number" class="form-control" id="raw_material"></div>
+            <div class="form-group"><label>Education</label><input type="number" class="form-control" id="education"></div>
+            <div class="form-group"><label>Transport</label><input type="number" class="form-control" id="hh_transport"></div>
+            <div class="form-group"><label>Food</label><input type="number" class="form-control" id="food"></div>
+            <div class="form-group"><label>Other</label><input type="number" class="form-control" id="hh_exp_other"></div>
+
+            <!-- Borrowing & Savings -->
+            <h5 class="text-warning mt-4">Borrowing & Savings</h5>
+            <div class="form-group"><label>Outside Borrowing</label><input type="number" class="form-control" id="outside_borrowing"></div>
+            <div class="form-group"><label>Savings</label><input type="number" class="form-control" id="savings"></div>
+
+            <!-- FOIR Result -->
+            <div class="card mt-4">
+              <div class="card-header bg-primary text-white">FOIR & Net Cash Flow</div>
+              <div class="card-body text-center">
+                <h5 class="text-secondary">Net Cash Flow</h5>
+                <h4 id="netCashFlow" class="text-info">--</h4>
+                <h5 class="text-secondary mt-3">FOIR</h5>
+                <h4 id="foirResult" class="text-success">-- %</h4>
+                <button type="button" class="btn btn-success mt-3" name="Foir"  onclick="calculateFOIR()">Calculate</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Address Sections -->
+          <div class="container mt-4">
+            <div class="form-group bg-light p-3 rounded shadow-sm mb-4">
+              <h5 class="mb-3 text-primary">Business Address Details</h5>
+              <label>Business Address:</label>
+              <input class="form-control mb-3" type="text" name="business_address" required/>
+              <label>Pincode:</label>
+              <input class="form-control mb-3" type="text" name="business_pincode" required/>
+              <label>Landmark:</label>
+              <input class="form-control" type="text" name="business_landmark"/>
+            </div>
+            <div class="form-group bg-light p-3 rounded shadow-sm">
+              <h5 class="mb-3 text-success">Residence Address Details</h5>
+              <label>Residence Address:</label>
+              <input class="form-control mb-3" type="text" name="residence_address" required/>
+              <label>Pincode:</label>
+              <input class="form-control mb-3" type="text" name="residence_pincode" required/>
+              <label>Landmark:</label>
+              <input class="form-control" type="text" name="residence_landmark"/>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block mt-4">Submit</button>
+        </form>
+      </div>
+    </div>
+
+<button type="button" class="btn btn-danger mt-3" onclick="downloadPDF()">Download PDF</button>
+    <script>
+function getVal(id) {
+  return parseFloat(document.getElementById(id)?.value) || 0;
+}
+
+function calculateFOIR() {
+  // Income
+  let businessIncome = getVal("biz_income") + getVal("livestock_income");
+  let householdIncome = getVal("agriculture") + getVal("hh_rent") + getVal("pension") +
+                        getVal("salary") + getVal("daily_wage") + getVal("agri_income") +
+                        getVal("hh_other");
+  let totalIncome = businessIncome + householdIncome;
+
+  // Business Expenditure
+  let businessExp = getVal("purchase") + getVal("rent") + getVal("labour") + getVal("transport") +
+                    getVal("telephone") + getVal("electricity") + getVal("biz_other") +
+                    getVal("wages") + getVal("operational") + getVal("loan_instal");
+
+  // Household Expenditure
+  let householdExp = getVal("hh_exp_rent") + getVal("medical") + getVal("utilities") +
+                     getVal("hh_telephone") + getVal("liability") + getVal("raw_material") +
+                     getVal("education") + getVal("hh_transport") + getVal("food") +
+                     getVal("hh_exp_other");
+
+  // Outside Borrowing + Savings
+  let outsideBorrowing = getVal("outside_borrowing");
+  let savings = getVal("savings");
+
+  // Total Expenditure
+  let totalExp = businessExp + householdExp + outsideBorrowing + savings;
+
+  // Net Cash Flow
+  let netCashFlow = totalIncome - totalExp;
+
+  // FOIR Calculation
+  let foir = totalIncome > 0 ? ((outsideBorrowing + getVal("loan_instal")) / totalIncome) * 100 : 0;
+
+  // Show results
+  document.getElementById("foirResult").innerText = foir.toFixed(2) + " %";
+  document.getElementById("netCashFlow").innerText = netCashFlow.toFixed(2);
+}
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbzk18Gnft85g8awPaIKEqpmt2ckuf_0yeSX8-1Z6wY8JVISXS0QuDP7e-Oe79XrE4A/exec";
+const form = document.getElementById("submit-to-google-sheet");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  var formData = new FormData(form);
+
+  fetch(scriptURL, { method: "POST", body: formData })
+    .then((response) => {
+      swal("Done", "Submitted Successfully.", "success");
+      form.reset();
+      document.getElementById("foirResult").innerText = "-- %";
+      document.getElementById("netCashFlow").innerText = "--";
+    })
+    .catch((error) => {
+      swal("Error", "Something went wrong. Please try again!", "error");
+    });
+});
+// pdf genrate//
+
+function downloadPDF() {
+  const element = document.getElementById("reportContent");
+  var opt = {
+    margin:       0.2,
+    filename:     'Credit_Analysis_Report.pdf',
+    image:        { type: 'jpeg', quality: 0.98 },
+    html2canvas:  { scale: 2, scrollY: 0 }, 
+    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' },
+    pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+  };
+  html2pdf().set(opt).from(element).save();
+}
+
+
+
+
+    </script>
+  </body>
+</html>
