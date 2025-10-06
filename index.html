@@ -246,6 +246,10 @@ h3, h5 {
             <input class="form-control" type="text" name="application_id" id="borrower_name" required/>
           </div>
           <div class="form-group">
+            <label for="borrower_name">Branch Name:</label>
+            <input class="form-control" type="text" name="branch_name" id="branch_name" required/>
+          </div>
+          <div class="form-group">
             <label for="borrower_name">Borrower Name:</label>
             <input class="form-control" type="text" name="borrower_name" id="borrower_name" required/>
           </div>
@@ -322,46 +326,46 @@ h3, h5 {
 
             <!-- Incomes -->
             <h5 class="text-primary">Income</h5>
-            <div class="form-group"><label>Income in Business</label><input type="number" class="form-control" id="biz_income"></div>
-            <div class="form-group"><label>Livestock Income</label><input type="number" class="form-control" id="livestock_income"></div>
-            <div class="form-group"><label>Agriculture</label><input type="number" class="form-control" id="agriculture"></div>
-            <div class="form-group"><label>Rent</label><input type="number" class="form-control" id="hh_rent"></div>
-            <div class="form-group"><label>Pension</label><input type="number" class="form-control" id="pension"></div>
-            <div class="form-group"><label>Salary</label><input type="number" class="form-control" id="salary"></div>
-            <div class="form-group"><label>Daily Wage Income</label><input type="number" class="form-control" id="daily_wage"></div>
-            <div class="form-group"><label>Agri Income</label><input type="number" class="form-control" id="agri_income"></div>
-            <div class="form-group"><label>Other Income</label><input type="number" class="form-control" id="hh_other"></div>
+            <div class="form-group"><label>Income in Business</label><input type="number" name="income_in_business" class="form-control" id="biz_income"></div>
+            <div class="form-group"><label>Livestock Income</label><input type="number" name="livestock_income" class="form-control" id="livestock_income"></div>
+            <div class="form-group"><label>Agriculture</label><input type="number" name="agriculture"  class="form-control" id="agriculture"></div>
+            <div class="form-group"><label>Rent</label><input type="number" name="rent"  class="form-control" id="hh_rent"></div>
+            <div class="form-group"><label>Pension</label><input type="number" name="pension" class="form-control" id="pension"></div>
+            <div class="form-group"><label>Salary</label><input type="number" name="salary"  class="form-control" id="salary"></div>
+            <div class="form-group"><label>Daily Wage Income</label><input type="number" name="daily_wage_income"  class="form-control" id="daily_wage"></div>
+            <div class="form-group"><label>Agri Income</label><input type="number" name="agri_income"  class="form-control" id="agri_income"></div>
+            <div class="form-group"><label>Other Income</label><input type="number" name="other_income" class="form-control" id="hh_other"></div>
 
             <!-- Business Expenditure -->
             <h5 class="text-danger mt-4">Business Expenditure</h5>
-            <div class="form-group"><label>Purchase</label><input type="number" class="form-control" id="purchase"></div>
-            <div class="form-group"><label>Rent</label><input type="number" class="form-control" id="rent"></div>
-            <div class="form-group"><label>Labour</label><input type="number" class="form-control" id="labour"></div>
-            <div class="form-group"><label>Transport</label><input type="number" class="form-control" id="transport"></div>
-            <div class="form-group"><label>Telephone</label><input type="number" class="form-control" id="telephone"></div>
-            <div class="form-group"><label>Electricity/Water</label><input type="number" class="form-control" id="electricity"></div>
-            <div class="form-group"><label>Other</label><input type="number" class="form-control" id="biz_other"></div>
-            <div class="form-group"><label>Wages/Salaries</label><input type="number" class="form-control" id="wages"></div>
-            <div class="form-group"><label>Other Operational Exp.</label><input type="number" class="form-control" id="operational"></div>
-            <div class="form-group"><label>Other Loan Instal</label><input type="number" class="form-control" id="loan_instal"></div>
+            <div class="form-group"><label>Purchase</label><input type="number" name="purchase" class="form-control" id="purchase"></div>
+            <div class="form-group"><label>Rent</label><input type="number" name="rent"  class="form-control" id="rent"></div>
+            <div class="form-group"><label>Labour</label><input type="number"  name="labour" class="form-control" id="labour"></div>
+            <div class="form-group"><label>Transport</label><input type="number" name="transport"  class="form-control" id="transport"></div>
+            <div class="form-group"><label>Telephone</label><input type="number"  name="telephone" class="form-control" id="telephone"></div>
+            <div class="form-group"><label>Electricity/Water</label><input type="number" name="electricity" class="form-control" id="electricity"></div>
+            <div class="form-group"><label>Other</label><input type="number"  name="other" class="form-control" id="biz_other"></div>
+            <div class="form-group"><label>Wages/Salaries</label><input type="number"  name="salaries" class="form-control" id="wages"></div>
+            <div class="form-group"><label>Other Operational Exp.</label><input type="number"  name="other_operational_exp." class="form-control" id="operational"></div>
+            <div class="form-group"><label>Other Loan Instal</label><input type="number" name="other_loan_instal" class="form-control" id="loan_instal"></div>
 
             <!-- Household Expenditure -->
             <h5 class="text-danger mt-4">Household Expenditure</h5>
-            <div class="form-group"><label>House Rent</label><input type="number" class="form-control" id="hh_exp_rent"></div>
-            <div class="form-group"><label>Medical</label><input type="number" class="form-control" id="medical"></div>
-            <div class="form-group"><label>Utilities</label><input type="number" class="form-control" id="utilities"></div>
-            <div class="form-group"><label>Telephone</label><input type="number" class="form-control" id="hh_telephone"></div>
-            <div class="form-group"><label>Liability</label><input type="number" class="form-control" id="liability"></div>
-            <div class="form-group"><label>Raw Material</label><input type="number" class="form-control" id="raw_material"></div>
-            <div class="form-group"><label>Education</label><input type="number" class="form-control" id="education"></div>
-            <div class="form-group"><label>Transport</label><input type="number" class="form-control" id="hh_transport"></div>
-            <div class="form-group"><label>Food</label><input type="number" class="form-control" id="food"></div>
-            <div class="form-group"><label>Other</label><input type="number" class="form-control" id="hh_exp_other"></div>
+            <div class="form-group"><label>House Rent</label><input type="number"  name="house_rent" class="form-control" id="hh_exp_rent"></div>
+            <div class="form-group"><label>Medical</label><input type="number"  name="medical" class="form-control" id="medical"></div>
+            <div class="form-group"><label>Utilities</label><input type="number"  name="utilities" class="form-control" id="utilities"></div>
+            <div class="form-group"><label>Telephone</label><input type="number"  name="telephone" class="form-control" id="hh_telephone"></div>
+            <div class="form-group"><label>Liability</label><input type="number"  name="liability"  class="form-control" id="liability"></div>
+            <div class="form-group"><label>Raw Material</label><input type="number"  name="raw_material" class="form-control" id="raw_material"></div>
+            <div class="form-group"><label>Education</label><input type="number"  name="education" class="form-control" id="education"></div>
+            <div class="form-group"><label>Transport</label><input type="number"  name="transport" class="form-control" id="hh_transport"></div>
+            <div class="form-group"><label>Food</label><input type="number"  name="food" class="form-control" id="food"></div>
+            <div class="form-group"><label>Other</label><input type="number"  name="other" class="form-control" id="hh_exp_other"></div>
 
             <!-- Borrowing & Savings -->
             <h5 class="text-warning mt-4">Borrowing & Savings</h5>
-            <div class="form-group"><label>Outside Borrowing</label><input type="number" class="form-control" id="outside_borrowing"></div>
-            <div class="form-group"><label>Savings</label><input type="number" class="form-control" id="savings"></div>
+            <div class="form-group"><label>Outside Borrowing</label><input type="number" name="outside_borrowing" class="form-control" id="outside_borrowing"></div>
+            <div class="form-group"><label>Savings</label><input type="number" name="savings" class="form-control" id="savings"></div>
 
             <!-- FOIR Result -->
             <div class="card mt-4">
@@ -485,4 +489,3 @@ function downloadPDF() {
     </script>
   </body>
 </html>
-
