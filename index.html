@@ -19,213 +19,12 @@
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         background-color: #fff;
       }
-      /* ---------- Base / Typography ---------- */
-:root{
-  --primary: #0d6efd;    /* bootstrap primary */
-  --accent: #0b5ed7;
-  --muted: #6c757d;
-  --success: #198754;
-  --danger: #dc3545;
-  --warning: #ffc107;
-  --card-bg: #ffffff;
-  --page-bg: #f8f9fa;
-  --radius: 12px;
-  --shadow: 0 6px 18px rgba(24,39,75,0.06);
-  --pad: 18px;
-  --max-w: 980px;
-}
-
-html,body{
-  height:100%;
-  background: var(--page-bg);
-  font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #222;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-}
-
-/* Container & card */
-.form-container {
-  max-width: var(--max-w);
-  margin: 30px auto;
-  padding: 22px;
-  border-radius: 14px;
-  background: var(--card-bg);
-  box-shadow: var(--shadow);
-  border: 1px solid rgba(15,23,42,0.04);
-}
-
-/* Logo & heading */
-.form-container .text-center img {
-  max-width: 160px;
-  height: auto;
-  display: inline-block;
-  border-radius: 8px;
-  object-fit: contain;
-  box-shadow: 0 6px 14px rgba(13,110,253,0.06);
-}
-
-h4.font {
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  margin-top: 6px;
-  margin-bottom: 18px;
-}
-
-/* Form groups */
-.form-group {
-  margin-bottom: 14px;
-}
-
-.form-group label {
-  font-weight: 600;
-  font-size: 0.95rem;
-  display:block;
-  margin-bottom: 6px;
-  color: #2b2b2b;
-}
-
-.form-control, .form-control:focus, textarea.form-control {
-  border-radius: 10px;
-  padding: 10px 12px;
-  box-shadow: none;
-  border: 1px solid rgba(33,37,41,0.12);
-  transition: border-color .15s ease, box-shadow .15s ease;
-}
-
-.form-control:focus {
-  border-color: var(--accent);
-  box-shadow: 0 6px 18px rgba(11,94,215,0.06);
-  outline: none;
-}
-
-/* File input and preview */
-input[type="file"].form-control-file {
-  display: block;
-  padding: 6px 0;
-}
-
-img[id$="_preview"] {
-  display: inline-block;
-  margin-top: 10px;
-  max-width: 150px;
-  height: auto;
-  border-radius: 8px;
-  border: 1px solid rgba(18,18,18,0.08);
-  padding: 6px;
-  background: #fff;
-  object-fit: cover;
-  box-shadow: 0 4px 12px rgba(22,27,52,0.04);
-}
-
-/* Section headers */
-.container .text-center.bg-primary {
-  border-radius: 10px;
-  padding: 14px;
-}
-
-h3, h5 {
-  margin: 0;
-}
-
-/* Cards inside form */
-.card {
-  border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(11,22,48,0.04);
-  border: 1px solid rgba(0,0,0,0.03);
-}
-
-.card .card-header {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  font-weight: 700;
-}
-
-/* Buttons */
-.btn {
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-}
-
-.btn-primary {
-  background: linear-gradient(180deg,var(--primary),#0047b3);
-  border: none;
-  box-shadow: 0 6px 18px rgba(13,110,253,0.12);
-}
-
-.btn-success {
-  background: linear-gradient(180deg,var(--success),#146c43);
-  border: none;
-}
-
-/* Make submit full width on small screens */
-@media (max-width: 576px) {
-  .btn-block { width: 100%; display:block; }
-  .form-container { padding: 14px; margin: 18px; }
-}
-
-/* Two-column layout for numeric inputs on larger screens */
-@media (min-width: 992px) {
-  .form-group.inline-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    align-items: center;
-  }
-}
-
-/* Small muted helper text */
-.help-text {
-  color: var(--muted);
-  font-size: 0.85rem;
-  margin-top: 6px;
-}
-
-/* Subtle input icons (if added later) */
-.input-with-icon { position: relative; }
-.input-with-icon .icon {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0.6;
-}
-
-/* pdf / print adjustments to get clean export via html2pdf */
-@media print {
-  body, html {
-    background: #fff !important;
-  }
-  .form-container {
-    box-shadow: none !important;
-    border: none !important;
-    margin: 0;
-    padding: 10px;
-    max-width: auto;
-    border-radius: 0;
-  }
-  button, .btn, input[type="file"], .no-print {
-    display: none !important;
-  }
-  img[id$="_preview"] { max-width: 120px; }
-}
-
-/* Accessibility focus styles */
-.form-control:focus-visible {
-  outline: 3px solid rgba(11,94,215,0.12);
-  outline-offset: 2px;
-}
-
     </style>
   </head>
   <body class="bg-light">
     <div class="container">
-      <div class="text-center mb-3">
-  <img src="Sabri_logo.png" alt="Company Logo" style="max-width:150px;">
-</div>
-<h4 class="text-center mb-4 font ">Credit Analysis</h4>
+      <div class="form-container" id="reportContent">
+        <h4 class="text-center mb-4">Credit Analysis</h4>
         
         <form id="submit-to-google-sheet">
           <!-- Borrower & Co-Borrower Details -->
@@ -241,14 +40,6 @@ h3, h5 {
   <img id="co_borrower_preview" src="" alt="Co-Borrower Photo" style="max-width:150px; margin-top:10px; display:none; border:1px solid #ddd; padding:5px;" />
 </div>
 
-<div class="form-group">
-            <label for="borrower_name">Application ID:</label>
-            <input class="form-control" type="text" name="application_id" id="borrower_name" required/>
-          </div>
-          <div class="form-group">
-            <label for="borrower_name">Branch Name:</label>
-            <input class="form-control" type="text" name="branch_name" id="branch_name" required/>
-          </div>
           <div class="form-group">
             <label for="borrower_name">Borrower Name:</label>
             <input class="form-control" type="text" name="borrower_name" id="borrower_name" required/>
@@ -319,7 +110,7 @@ h3, h5 {
           </div>
 
           <!-- FOIR + Income/Expense Sections -->
-          <div class="container mt-4">
+           <div class="container mt-4">
             <div class="text-center bg-primary text-white p-3 rounded mb-4">
               <h3>Expense Review with FOIR</h3>
             </div>
